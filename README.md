@@ -1,59 +1,58 @@
 # 🏭 Industrial Visual Anomaly Detection
 
-**Find defects on production-line images using a model that has only ever seen _good_ parts.**
+**Find defects on production-line images using a model that has only ever seen *good* parts.**
 PatchCore implemented from scratch, evaluated on MVTec AD, exported to ONNX / INT8 for CPU and edge inference,
 and served through a REST API and an interactive demo.
 
-[![CI](https://github.com/<ikra-kslglu/industrial-anomaly-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/<ikra-kslglu/industrial-anomaly-detection/actions)
+[![CI](https://github.com/ikra-kslglu/industrial-anomaly-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/ikra-kslglu/industrial-anomaly-detection/actions)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-<!-- Replace with a GIF of the Gradio demo: input image -> heat-map -->
-
-![demo](docs/demo.gif)
+<!-- generated from real predictions: python scripts/make_demo_gif.py -->
+![demo: input image and anomaly heat-map with the model's verdict](docs/demo.gif)
 
 ## Why this problem
 
 In real factories defective samples are **rare, diverse and expensive to label** - a new scratch type can
 appear tomorrow. A supervised detector can only find the defect types it was trained on. This project
-instead learns what _normal_ looks like and flags any deviation, then shows _where_ it is with a pixel-level
+instead learns what *normal* looks like and flags any deviation, then shows *where* it is with a pixel-level
 heat-map, so an operator can verify the decision.
 
 ## Results
 
 Four MVTec AD categories chosen to cover different difficulty profiles: a rigid object (**bottle**),
 a natural object (**hazelnut**), a texture (**carpet**) and the dataset's hardest category, small
-randomly-rotated parts (**screw**). CPU only, 1% coreset, threshold calibrated on held-out _good_ images.
+randomly-rotated parts (**screw**). CPU only, 1% coreset, threshold calibrated on held-out *good* images.
 
-| Category | Image AUROC | Pixel AUROC | Recall @ calibrated thr | Precision @ calibrated thr | Best possible F1\* |
-| -------- | ----------- | ----------- | ----------------------- | -------------------------- | ------------------ |
-| bottle   | 1.000       | 0.984       | 1.000 (63/63)           | 1.000                      | 1.000              |
-| hazelnut | 1.000       | 0.985       | 1.000 (70/70)           | 1.000                      | 1.000              |
-| carpet   | 0.988       | 0.987       | 0.989 (88/89)           | 0.871                      | 0.983              |
-| screw    | 0.962       | 0.981       | 0.731 (87/119)          | 0.978                      | 0.963              |
-| **mean** | **0.988**   | **0.984**   |                         |                            |                    |
+| Category | Image AUROC | Pixel AUROC | Recall @ calibrated thr | Precision @ calibrated thr | Best possible F1* |
+|---|---|---|---|---|---|
+| bottle | 1.000 | 0.984 | 1.000 (63/63) | 1.000 | 1.000 |
+| hazelnut | 1.000 | 0.985 | 1.000 (70/70) | 1.000 | 1.000 |
+| carpet | 0.988 | 0.987 | 0.989 (88/89) | 0.871 | 0.983 |
+| screw | 0.962 | 0.981 | 0.731 (87/119) | 0.978 | 0.963 |
+| **mean** | **0.988** | **0.984** | | | |
 
-\* F1 at the best threshold chosen _on the test set_: an upper bound for reference, never used to set the
+\* F1 at the best threshold chosen *on the test set*: an upper bound for reference, never used to set the
 threshold. Fitting takes 20-35 s per category on a laptop CPU (embedding + coreset); no GPU, no training loop.
 
 **Deployment: same model, three runtimes** (CPU, batch size 1, p50 latency incl. nearest-neighbour search,
 mean over the four categories; per-category tables in `results/<category>/benchmark.md`):
 
-| Backend                                 | Latency p50             | Embedder size          | Image AUROC change                                   |
-| --------------------------------------- | ----------------------- | ---------------------- | ---------------------------------------------------- |
-| PyTorch fp32                            | 78 ms                   | -                      | reference                                            |
-| ONNX Runtime fp32                       | 59 ms (1.3x faster)     | 99 MB                  | identical on all 4                                   |
-| ONNX Runtime INT8 (static, per-channel) | 37 ms (**2.1x faster**) | 25 MB (**4x smaller**) | within ±0.001 on 3 of 4, **0.962 -> 0.664 on screw** |
+| Backend | Latency p50 | Embedder size | Image AUROC change |
+|---|---|---|---|
+| PyTorch fp32 | 78 ms | - | reference |
+| ONNX Runtime fp32 | 59 ms (1.3x faster) | 99 MB | identical on all 4 |
+| ONNX Runtime INT8 (static, per-channel) | 37 ms (**2.1x faster**) | 25 MB (**4x smaller**) | within ±0.001 on 3 of 4; screw 0.950 once the bank is built with INT8 (see 4.) |
 
 ## What I learned (failure analysis)
 
 **1. The threshold, not the features, is the weak point.** Image AUROC is ≥ 0.96 everywhere, yet the
 operating point varies a lot between categories:
 
-- _carpet_: 13 of 28 good test images trigger a false alarm. The held-out training images used for
+- *carpet*: 13 of 28 good test images trigger a false alarm. The held-out training images used for
   calibration are very uniform (score std 0.32), while good **test** images vary more (scores 11.2-14.7), so
   `mean + 3·std` lands too low. The calibration set did not capture the real variability of "normal".
-- _screw_: the opposite: recall drops to 0.73, mostly on `thread_side` defects (48% detected).
+- *screw*: the opposite: recall drops to 0.73, mostly on `thread_side` defects (48% detected).
 
 ![carpet false alarms](results/carpet/examples_false_alarm_risk.png)
 
@@ -63,7 +62,7 @@ would hide the problem, so it was not done.
 
 **2. A "safe" threshold rule backfired.** My first version used `max(mean + 3·std, max calibration score)`
 to avoid an over-tight threshold with few calibration images (that rule came from a failing synthetic unit
-test). On bottle, one unusual _good_ training image scored 17.2 and pulled the threshold up from 16.0 to 17.2,
+test). On bottle, one unusual *good* training image scored 17.2 and pulled the threshold up from 16.0 to 17.2,
 which **missed 2 contamination defects** whose heat-maps were correct. Switching to plain `mean + 3·std` gave
 63/63 detected with 0 false alarms. The threshold method is now configurable (`meanstd`, `robust` median/MAD,
 `max`), and the calibration scores are stored so it can be changed without re-embedding
@@ -78,11 +77,20 @@ about as "anomalous" as the defect.
 Likely fixes: a foreground mask, higher input resolution (224 px loses thread detail), or orientation
 normalisation.
 
-**4. INT8 is free on 3 categories and breaks 1.** On screw the gap between normal and defective scores is
-smallest (calibration std 0.43), so quantisation noise in the features is enough to swamp it. The memory bank
-was also built from fp32 features, so INT8 queries are compared against a slightly different feature space.
-Experiment to separate the two effects: `anomalydet benchmark --category screw --refit-bank` rebuilds the bank
-with each backend's own features (`results/screw/benchmark_refit.md`).
+**4. INT8 broke on screw, and the cause was not quantisation.** With the memory bank built from fp32
+features and queried with INT8 features, screw dropped to 0.664 image AUROC. Two hypotheses: quantisation
+noise swamping screw's small normal-vs-defect margin (calibration std 0.43), or a mismatch between the two
+feature spaces. A controlled experiment (`anomalydet benchmark --category screw --refit-bank`) rebuilt the bank
+with each runtime's own features:
+
+| Screw, INT8 embedder | Image AUROC | Pixel AUROC | Latency p50 |
+|---|---|---|---|
+| queried against fp32 memory bank | 0.664 | 0.856 | 43 ms |
+| memory bank built with INT8 (`--refit-bank`) | **0.950** | **0.974** | 40 ms |
+| reference: PyTorch fp32 | 0.962 | 0.981 | 82 ms |
+
+The mismatch explained almost all of the loss; the remaining 0.012 is genuine quantisation noise.
+**Lesson: build the memory bank with the runtime that will serve it** (`anomalydet fit --backend onnx-int8`).
 
 ## How it works
 
@@ -156,6 +164,7 @@ scripts\run_all.bat bottle screw hazelnut carpet
 
 # 3. Serve
 python app/gradio_app.py               # interactive demo
+python scripts/make_demo_gif.py        # docs/demo.gif from real predictions
 uvicorn app.api:app --port 8000        # REST API
 curl -F "file=@data/mvtec_ad/bottle/test/broken_large/000.png" "http://localhost:8000/predict?category=bottle"
 
@@ -182,5 +191,5 @@ pytest -q
 
 ## References
 
-- K. Roth et al., _Towards Total Recall in Industrial Anomaly Detection_, CVPR 2022.
-- P. Bergmann et al., _MVTec AD - A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection_, CVPR 2019.
+- K. Roth et al., *Towards Total Recall in Industrial Anomaly Detection*, CVPR 2022.
+- P. Bergmann et al., *MVTec AD - A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection*, CVPR 2019.
