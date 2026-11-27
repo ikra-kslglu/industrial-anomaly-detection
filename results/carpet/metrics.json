@@ -1,0 +1,123 @@
+{
+  "category": "carpet",
+  "backend": "torch-fp32",
+  "n_test": 117,
+  "n_defective": 89,
+  "image_auroc": 0.9879614767255217,
+  "pixel_auroc": 0.9867947343464614,
+  "f1_max_oracle": 0.9828571428571428,
+  "f1_max_threshold": 15.13456916809082,
+  "at_calibrated_threshold": {
+    "threshold": 12.427955205116394,
+    "tp": 88,
+    "fp": 13,
+    "fn": 1,
+    "tn": 15,
+    "precision": 0.8712871287128713,
+    "recall": 0.9887640449438202,
+    "f1": 0.9263157894736842,
+    "accuracy": 0.8803418803418803
+  },
+  "per_defect": {
+    "color": {
+      "n": 19,
+      "image_auroc": 1.0,
+      "detected_at_threshold": 1.0
+    },
+    "cut": {
+      "n": 17,
+      "image_auroc": 1.0,
+      "detected_at_threshold": 1.0
+    },
+    "hole": {
+      "n": 17,
+      "image_auroc": 1.0,
+      "detected_at_threshold": 1.0
+    },
+    "metal_contamination": {
+      "n": 17,
+      "image_auroc": 0.9726890756302521,
+      "detected_at_threshold": 0.9411764705882353
+    },
+    "thread": {
+      "n": 19,
+      "image_auroc": 0.9680451127819548,
+      "detected_at_threshold": 1.0
+    }
+  },
+  "ms_per_image": 74.09363333333289,
+  "model_stats": {
+    "n_train_images": 252,
+    "n_patches": 197568,
+    "memory_bank_size": 1976,
+    "embedding_dim": 1536,
+    "embed_seconds": 12.74,
+    "coreset_seconds": 6.91,
+    "calibration_scores": [
+      11.1445,
+      12.1346,
+      11.2578,
+      11.4863,
+      11.1845,
+      11.2479,
+      11.5582,
+      11.356,
+      11.5929,
+      11.043,
+      11.6083,
+      11.181,
+      11.29,
+      10.9709,
+      11.4732,
+      11.6362,
+      11.5575,
+      11.7009,
+      10.9232,
+      11.6325,
+      11.6756,
+      11.8861,
+      11.4478,
+      11.8409,
+      11.9324,
+      11.0784,
+      10.9654,
+      11.9514
+    ],
+    "calibration_images": 28,
+    "calibration_score_mean": 11.455621428571424,
+    "calibration_score_std": 0.3241112588483235,
+    "threshold_method": "meanstd",
+    "threshold_k_std": 3.0,
+    "fit_backend": "torch-fp32",
+    "calibration_files": [
+      "data\\mvtec_ad\\carpet\\train\\good\\005.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\017.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\031.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\033.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\036.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\039.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\041.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\044.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\047.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\068.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\070.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\090.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\092.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\094.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\106.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\121.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\126.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\130.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\133.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\138.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\139.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\151.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\182.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\199.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\212.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\213.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\268.png",
+      "data\\mvtec_ad\\carpet\\train\\good\\272.png"
+    ]
+  }
+}

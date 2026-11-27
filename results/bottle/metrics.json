@@ -1,0 +1,99 @@
+{
+  "category": "bottle",
+  "backend": "torch-fp32",
+  "n_test": 83,
+  "n_defective": 63,
+  "image_auroc": 1.0,
+  "pixel_auroc": 0.9836322925473144,
+  "f1_max_oracle": 1.0,
+  "f1_max_threshold": 16.612329483032227,
+  "at_calibrated_threshold": {
+    "threshold": 16.023598225493178,
+    "tp": 63,
+    "fp": 0,
+    "fn": 0,
+    "tn": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  },
+  "per_defect": {
+    "broken_large": {
+      "n": 20,
+      "image_auroc": 1.0,
+      "detected_at_threshold": 1.0
+    },
+    "broken_small": {
+      "n": 22,
+      "image_auroc": 1.0,
+      "detected_at_threshold": 1.0
+    },
+    "contamination": {
+      "n": 21,
+      "image_auroc": 1.0,
+      "detected_at_threshold": 1.0
+    }
+  },
+  "ms_per_image": 88.61201325302076,
+  "model_stats": {
+    "n_train_images": 188,
+    "n_patches": 147392,
+    "memory_bank_size": 1474,
+    "embedding_dim": 1536,
+    "embed_seconds": 13.28,
+    "coreset_seconds": 5.12,
+    "calibration_scores": [
+      13.2259,
+      11.7816,
+      11.6691,
+      11.6981,
+      12.8648,
+      12.0236,
+      11.8657,
+      12.2444,
+      12.8821,
+      17.1953,
+      11.7999,
+      12.0011,
+      11.9881,
+      11.8419,
+      12.0147,
+      13.304,
+      11.7293,
+      13.3414,
+      11.8928,
+      12.0269,
+      11.8232
+    ],
+    "calibration_images": 21,
+    "calibration_score_mean": 12.438757142857142,
+    "calibration_score_std": 1.194947027545345,
+    "threshold_method": "meanstd",
+    "threshold_k_std": 3.0,
+    "fit_backend": "torch-fp32",
+    "calibration_files": [
+      "data\\mvtec_ad\\bottle\\train\\good\\006.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\017.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\025.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\041.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\071.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\080.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\083.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\112.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\116.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\141.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\152.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\159.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\162.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\163.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\164.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\175.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\178.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\194.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\195.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\200.png",
+      "data\\mvtec_ad\\bottle\\train\\good\\206.png"
+    ]
+  }
+}

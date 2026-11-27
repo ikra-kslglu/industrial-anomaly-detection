@@ -1,0 +1,32 @@
+[
+  {
+    "backend": "torch",
+    "image_auroc": 0.9620823939331831,
+    "pixel_auroc": 0.9814348897977253,
+    "recall_at_thr": 0.7310924369747899,
+    "fpr_at_thr": 0.04878048780487805,
+    "latency_ms_p50": 88.21015000012267,
+    "latency_ms_p95": 151.3247950008918,
+    "embedder_mb": NaN
+  },
+  {
+    "backend": "onnx-fp32",
+    "image_auroc": 0.9620823939331831,
+    "pixel_auroc": 0.9814349048759393,
+    "recall_at_thr": 0.7310924369747899,
+    "fpr_at_thr": 0.04878048780487805,
+    "latency_ms_p50": 69.60535000052914,
+    "latency_ms_p95": 144.735360001323,
+    "embedder_mb": 99.392978
+  },
+  {
+    "backend": "onnx-int8",
+    "image_auroc": 0.6642754662840746,
+    "pixel_auroc": 0.856163593331473,
+    "recall_at_thr": 0.9663865546218487,
+    "fpr_at_thr": 1.0,
+    "latency_ms_p50": 42.72760000003473,
+    "latency_ms_p95": 103.308790000483,
+    "embedder_mb": 25.252396
+  }
+]
