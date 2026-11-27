@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anomalydet"
+version = "0.1.0"
+description = "Industrial visual anomaly detection: PatchCore from scratch, ONNX/INT8 deployment, API and demo"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "onnxruntime>=1.17",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1", "torchvision>=0.16", "onnx>=1.15"]
+app = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9", "gradio>=4.0"]
+dev = ["pytest>=8.0", "ruff>=0.5", "httpx>=0.27"]
+
+[project.scripts]
+anomalydet = "anomalydet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.File", "fastapi.Query"]

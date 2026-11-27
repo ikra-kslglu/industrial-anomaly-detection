@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Dataset (MVTec AD licence: CC BY-NC-SA 4.0 - do not redistribute)
+data/
+
+# Large model artefacts (re-create with `anomalydet fit` / `anomalydet export`)
+models/
+
+# Keep metrics and figures - they are the portfolio evidence
+!results/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
