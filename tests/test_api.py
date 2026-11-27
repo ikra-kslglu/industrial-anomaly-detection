@@ -39,6 +39,11 @@ def _png(arr: np.ndarray) -> bytes:
     return buf.getvalue()
 
 
+def test_root_redirects_to_docs(client):
+    r = client.get("/", follow_redirects=False)
+    assert r.status_code == 307 and r.headers["location"] == "/docs"
+
+
 def test_health_lists_categories(client):
     assert client.get("/health").json()["categories"] == ["widget"]
 

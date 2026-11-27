@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.responses import RedirectResponse
 from PIL import Image, UnidentifiedImageError
 
 from anomalydet.inference import Predictor
@@ -30,6 +31,12 @@ def available_categories() -> list[str]:
 @lru_cache(maxsize=16)
 def get_predictor(category: str) -> Predictor:
     return Predictor.from_dir(MODELS_DIR, category, BACKEND)
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    """The API has no web page of its own: send browsers to the interactive docs."""
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
